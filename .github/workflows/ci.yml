@@ -38,12 +38,12 @@ jobs:
         run: npm ci
 
       - name: Correr las pruebas
-        run: ____                     # 3. ¿Qué comando corre las pruebas? (búscalo en api/package.json, en "scripts")
+        run: node --test                     # 3. ¿Qué comando corre las pruebas? (búscalo en api/package.json, en "scripts")
 
   desplegar:
     name: Desplegar en Render
-    needs: ____                       # 4. ¿Qué job tiene que pasar ANTES de desplegar? (escribe su nombre interno)
+    needs: pruebas                       # 4. ¿Qué job tiene que pasar ANTES de desplegar? (escribe su nombre interno)
     runs-on: ubuntu-latest
     steps:
       - name: Avisar a Render que despliegue
-        run: curl --fail --silent --show-error -X POST "${{ secrets.____ }}"   # 5. Nombre del secreto que creaste en GitHub
+        run: curl --fail --silent --show-error -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"   # 5. Nombre del secreto que creaste en GitHub
