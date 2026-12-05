@@ -38,7 +38,7 @@ function validar(variante, datos) {
     }
   }
 
-  return [];
+  return errors;
 }
 
 // Deja solo los campos conocidos (lo demás que llegue se ignora)
